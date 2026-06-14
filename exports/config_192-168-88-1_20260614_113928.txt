@@ -1,0 +1,118 @@
+Auto-Deploy — Export configuration MikroTik
+IP : 192.168.88.1
+Date : 2026-06-14 11:39:28
+============================================================
+
+
+────────────────────────────────────────────────────────────
+  Adresses IP
+────────────────────────────────────────────────────────────
+0   address=192.168.88.1/24 network=192.168.88.0 interface=bridge-lan actual-interface=bridge-lan 
+ 1 D address=192.168.10.23/24 network=192.168.10.0 interface=wlan2 actual-interface=wlan2 
+ 2   address=192.168.1.1/24 network=192.168.1.0 interface=ether1 actual-interface=ether1 
+ 3   address=192.168.88.5/24 network=192.168.88.0 interface=ether3 actual-interface=bridge-lan 
+ 4   address=192.168.88.5/24 network=192.168.88.0 interface=ether2 actual-interface=bridge-lan
+
+────────────────────────────────────────────────────────────
+  Interfaces
+────────────────────────────────────────────────────────────
+0     name=ether1 default-name=ether1 type=ether mtu=1500 actual-mtu=1500 l2mtu=1598 max-l2mtu=9214 mac-address=D4:01:C3:F2:6E:24 link-downs=0 
+ 1  RS name=ether2 default-name=ether2 type=ether mtu=1500 actual-mtu=1500 l2mtu=1598 max-l2mtu=9214 mac-address=D4:01:C3:F2:6E:25 last-link-up-time=jun/13/2026 16:31:11 link-downs=0 
+ 2   S name=ether3 default-name=ether3 type=ether mtu=1500 actual-mtu=1500 l2mtu=1598 max-l2mtu=9214 mac-address=D4:01:C3:F2:6E:26 link-downs=0 
+ 3   S name=ether4 default-name=ether4 type=ether mtu=1500 actual-mtu=1500 l2mtu=1598 max-l2mtu=9214 mac-address=D4:01:C3:F2:6E:27 link-downs=0 
+ 4   S name=ether5 default-name=ether5 type=ether mtu=1500 actual-mtu=1500 l2mtu=1598 max-l2mtu=9214 mac-address=D4:01:C3:F2:6E:28 link-downs=0 
+ 5     name=wlan1 default-name=wlan1 type=wlan mtu=1500 actual-mtu=1500 l2mtu=1600 max-l2mtu=2290 mac-address=D4:01:C3:F2:6E:29 link-downs=0 
+ 6  R  name=wlan2 default-name=wlan2 type=wlan mtu=1500 actual-mtu=1500 l2mtu=1600 max-l2mtu=2290 mac-address=D4:01:C3:F2:6E:2A last-link-up-time=jun/13/2026 15:13:48 link-downs=0 
+ 7  R  name=bridge-lan type=bridge mtu=auto actual-mtu=1500 l2mtu=1598 mac-address=D4:01:C3:F2:6E:25 last-link-up-time=jun/13/2026 15:13:34 link-downs=0
+
+────────────────────────────────────────────────────────────
+  Pools DHCP
+────────────────────────────────────────────────────────────
+0 name=dhcp ranges=192.168.88.3-192.168.88.254 
+ 1 name=dhcp_pool1 ranges=192.168.88.2-192.168.88.254 
+ 2 name=pool-ether3 ranges=192.168.88.100-192.168.88.200 
+ 3 name=pool-ether2 ranges=192.168.88.100-192.168.88.200
+
+────────────────────────────────────────────────────────────
+  Serveurs DHCP
+────────────────────────────────────────────────────────────
+0    name=dhcp1 interface=bridge-lan lease-time=10m address-pool=dhcp_pool1 authoritative=yes use-radius=no lease-script=""
+
+────────────────────────────────────────────────────────────
+  Réseaux DHCP
+────────────────────────────────────────────────────────────
+0   address=192.168.88.0/24 gateway=192.168.88.1 netmask=24 dns-server="" wins-server="" ntp-server="" caps-manager="" next-server=192.168.88.252 dhcp-option="" 
+ 1   address=255.255.255.0/24 gateway=255.255.255.0 dns-server=8.8.8.8 wins-server="" ntp-server="" caps-manager="" dhcp-option=""
+
+────────────────────────────────────────────────────────────
+  Baux DHCP
+────────────────────────────────────────────────────────────
+0 D address=192.168.88.251 mac-address=6C:4C:BC:5F:29:C5 client-id=1:6c:4c:bc:5f:29:c5 address-lists="" server=dhcp1 dhcp-option="" status=bound expires-after=8m48s last-seen=1m12s active-address=192.168.88.251 active-mac-address=6C:4C:BC:5F:29:C5 active-client-id=1:6c:4c:bc:5f:29:c5 active-server=dhcp1 host-name=TL-SG608E 
+ 1 D address=192.168.88.252 mac-address=40:C2:BA:83:AC:84 client-id=1:40:c2:ba:83:ac:84 address-lists="" server=dhcp1 dhcp-option="" status=bound expires-after=9m45s last-seen=15s active-address=192.168.88.252 active-mac-address=40:C2:BA:83:AC:84 active-client-id=1:40:c2:ba:83:ac:84 active-server=dhcp1 host-name=LAPTOP-6D6QJKQA
+
+────────────────────────────────────────────────────────────
+  DNS global
+────────────────────────────────────────────────────────────
+servers: 8.8.8.8
+              dynamic-servers: 192.168.10.1
+               use-doh-server: 
+              verify-doh-cert: no
+        allow-remote-requests: yes
+          max-udp-packet-size: 4096
+         query-server-timeout: 2s
+          query-total-timeout: 10s
+       max-concurrent-queries: 100
+  max-concurrent-tcp-sessions: 20
+                   cache-size: 2048KiB
+                cache-max-ttl: 1w
+                   cache-used: 38KiB
+
+────────────────────────────────────────────────────────────
+  DNS statiques
+────────────────────────────────────────────────────────────
+
+
+────────────────────────────────────────────────────────────
+  Routes
+────────────────────────────────────────────────────────────
+0 ADS  dst-address=0.0.0.0/0 gateway=192.168.10.1 gateway-status=192.168.10.1 reachable via  wlan2 distance=1 scope=30 target-scope=10 vrf-interface=wlan2 
+ 1   S  dst-address=0.0.0.0/0 gateway=192.168.1.254 gateway-status=192.168.1.254 unreachable distance=1 scope=30 target-scope=10 
+ 2   S  dst-address=0.0.0.0/0 gateway=192.168.1.254 gateway-status=192.168.1.254 unreachable distance=1 scope=30 target-scope=10 
+ 3   S  dst-address=0.0.0.0/0 gateway=192.168.1.254 gateway-status=192.168.1.254 unreachable distance=1 scope=30 target-scope=10 
+ 4   S  dst-address=0.0.0.0/0 gateway=192.168.1.254 gateway-status=192.168.1.254 unreachable distance=1 scope=30 target-scope=10 
+ 5   S  dst-address=0.0.0.0/0 gateway=192.168.1.254 gateway-status=192.168.1.254 unreachable distance=1 scope=30 target-scope=10 
+ 6   S  dst-address=0.0.0.0/0 gateway=192.168.1.254 gateway-status=192.168.1.254 unreachable distance=1 scope=30 target-scope=10 
+ 7   S  dst-address=0.0.0.0/0 gateway=192.168.1.254 gateway-status=192.168.1.254 unreachable distance=1 scope=30 target-scope=10 
+ 8   S  dst-address=0.0.0.0/0 gateway=192.168.1.254 gateway-status=192.168.1.254 unreachable distance=1 scope=30 target-scope=10 
+ 9   S  dst-address=0.0.0.0/0 gateway=192.168.1.254 gateway-status=192.168.1.254 unreachable distance=1 scope=30 target-scope=10 
+10  DC  dst-address=192.168.1.0/24 pref-src=192.168.1.1 gateway=ether1 gateway-status=ether1 unreachable distance=255 scope=10 
+11 ADC  dst-address=192.168.10.0/24 pref-src=192.168.10.23 gateway=wlan2 gateway-status=wlan2 reachable distance=0 scope=10 
+12   S  dst-address=192.168.10.0/24 gateway=192.168.10.22 gateway-status=192.168.10.22 reachable via  wlan2 distance=1 scope=30 target-scope=10 
+13 ADC  dst-address=192.168.88.0/24 pref-src=192.168.88.1 gateway=bridge-lan gateway-status=bridge-lan reachable distance=0 scope=10
+
+────────────────────────────────────────────────────────────
+  Identite systeme
+────────────────────────────────────────────────────────────
+name: RT-LABO
+
+────────────────────────────────────────────────────────────
+  Ressources systeme
+────────────────────────────────────────────────────────────
+uptime: 20h25m23s
+                  version: 6.49.13 (stable)
+               build-time: Feb/05/2024 13:39:05
+         factory-software: 6.45.9
+              free-memory: 71.8MiB
+             total-memory: 128.0MiB
+                      cpu: ARMv7
+                cpu-count: 4
+            cpu-frequency: 716MHz
+                 cpu-load: 23%
+           free-hdd-space: 1988.0KiB
+          total-hdd-space: 15.3MiB
+  write-sect-since-reboot: 2602
+         write-sect-total: 2602
+               bad-blocks: 0%
+        architecture-name: arm
+               board-name: hAP ac^2
+                 platform: MikroTik

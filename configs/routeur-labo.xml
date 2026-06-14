@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<equipement>
+    <nom>Routeur-Labo</nom>
+    <ip>192.168.88.1</ip>
+    <type>routeur</type>
+    <utilisateur>admin</utilisateur>
+    <description>Routeur MikroTik principal du laboratoire réseau</description>
+    <commandes>
+        <commande ordre="1">/system identity set name=RT-LABO</commande>
+        <commande ordre="2">/ip address add address=192.168.1.1/24 interface=ether1</commande>
+        <commande ordre="3">/ip route add dst-address=0.0.0.0/0 gateway=192.168.1.254</commande>
+        <commande ordre="4">/ip dns set servers=8.8.8.8</commande>
+        <commande ordre="5">/ip firewall filter add chain=input protocol=icmp action=accept</commande>
+    </commandes>
+    <verification>
+        <commande_verif>/system identity print</commande_verif>
+        <mot_cle_attendu>RT-LABO</mot_cle_attendu>
+    </verification>
+</equipement>

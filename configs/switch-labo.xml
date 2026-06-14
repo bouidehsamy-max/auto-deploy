@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<equipement>
+    <nom>Switch-Labo</nom>
+    <ip>192.168.1.2</ip>
+    <type>switch</type>
+    <utilisateur>admin</utilisateur>
+    <description>Switch MikroTik CSS du laboratoire réseau</description>
+    <commandes>
+        <commande ordre="1">/system identity set name=SW-LABO</commande>
+        <commande ordre="2">/interface bridge add name=bridge-vlan10 vlan-filtering=yes</commande>
+        <commande ordre="3">/interface bridge vlan add bridge=bridge-vlan10 vlan-ids=10 tagged=ether1</commande>
+        <commande ordre="4">/interface bridge vlan add bridge=bridge-vlan10 vlan-ids=20 tagged=ether1 untagged=ether2</commande>
+        <commande ordre="5">/interface bridge vlan add bridge=bridge-vlan10 vlan-ids=30 tagged=ether1 untagged=ether3</commande>
+        <commande ordre="6">/ip address add address=192.168.10.1/24 interface=bridge-vlan10</commande>
+    </commandes>
+    <verification>
+        <commande_verif>/interface bridge vlan print</commande_verif>
+        <mot_cle_attendu>vlan10</mot_cle_attendu>
+        <mot_cle_attendu>ether2</mot_cle_attendu>
+    </verification>
+</equipement>

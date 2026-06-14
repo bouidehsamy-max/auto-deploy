@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plan_reseau>
+    <equipement>
+        <ip>192.168.88.1</ip>
+        <utilisateur>admin</utilisateur>
+    </equipement>
+    <interfaces>
+        <interface>
+            <nom>ether2</nom>
+            <adresse>192.168.88.5/24</adresse>
+            <commentaire />
+        </interface>
+    </interfaces>
+    <dhcp>
+        <serveur>
+            <nom>dhcp-ether2</nom>
+            <interface>ether2</interface>
+            <pool_debut>192.168.88.100</pool_debut>
+            <pool_fin>192.168.88.200</pool_fin>
+            <gateway>255.255.255.0</gateway>
+            <dns>8.8.8.8</dns>
+            <lease_time>01:00:00</lease_time>
+        </serveur>
+    </dhcp>
+    <dns>
+        <serveurs>8.8.8.8</serveurs>
+        <requetes_distantes>yes</requetes_distantes>
+        <entrees_statiques />
+    </dns>
+    <routes />
+</plan_reseau>

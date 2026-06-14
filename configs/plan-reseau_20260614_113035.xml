@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plan_reseau>
+    <equipement>
+        <ip>192.168.88.1</ip>
+        <utilisateur>admin</utilisateur>
+    </equipement>
+    <interfaces>
+        <interface>
+            <nom>ether3</nom>
+            <adresse>192.168.88.5/24</adresse>
+            <commentaire />
+        </interface>
+    </interfaces>
+    <dhcp />
+    <dns>
+        <serveurs>8.8.8.8</serveurs>
+        <requetes_distantes>yes</requetes_distantes>
+        <entrees_statiques />
+    </dns>
+    <routes />
+</plan_reseau>

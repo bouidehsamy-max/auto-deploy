@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    planning.xml — Planification des déploiements automatiques
+    Chaque <tache> définit un déploiement planifié.
+
+    Champs :
+      <config>     : nom du fichier XML dans configs/ (sans le chemin)
+      <date_heure> : date et heure d'exécution au format YYYY-MM-DD HH:MM
+      <actif>      : oui = sera exécuté, non = ignoré
+      <description>: note libre
+-->
+<planification>
+
+    <tache id="1">
+        <config>routeur-labo.xml</config>
+        <date_heure>2026-06-15 09:00</date_heure>
+        <actif>oui</actif>
+        <description>Deploiement matinal routeur principal</description>
+    </tache>
+
+    <tache id="2">
+        <config>switch-labo.xml</config>
+        <date_heure>2026-06-15 09:05</date_heure>
+        <actif>oui</actif>
+        <description>Deploiement switch apres le routeur</description>
+    </tache>
+
+</planification>

@@ -1,0 +1,16 @@
+# Logs générés automatiquement (régénérables à tout moment)
+logs/*.xml
+
+# Rapports HTML générés (régénérables depuis les logs)
+rapports/*.html
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Fichiers contenant des mots de passe ou informations sensibles
+*.env
+secrets.py
+passwords.txt
+credentials.*

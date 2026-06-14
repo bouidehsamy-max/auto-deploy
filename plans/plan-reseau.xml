@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    plan-reseau.xml — Plan réseau à appliquer sur un équipement MikroTik.
+    L'IP, le nom et l'utilisateur sont lus depuis configs/ — pas besoin de les répéter ici.
+    Ce fichier décrit uniquement CE QUE tu veux configurer.
+-->
+<plan_reseau>
+
+    <!-- Interfaces IP à configurer -->
+    <interfaces>
+        <interface>
+            <nom>ether1</nom>
+            <adresse>192.168.88.1/24</adresse>
+            <commentaire>LAN Principal</commentaire>
+        </interface>
+        <interface>
+            <nom>ether2</nom>
+            <adresse>192.168.10.1/24</adresse>
+            <commentaire>LAN Etudiants</commentaire>
+        </interface>
+    </interfaces>
+
+    <!-- Serveurs DHCP à créer -->
+    <dhcp>
+        <serveur>
+            <nom>dhcp-principal</nom>
+            <interface>ether1</interface>
+            <pool_debut>192.168.88.100</pool_debut>
+            <pool_fin>192.168.88.200</pool_fin>
+            <gateway>192.168.88.1</gateway>
+            <dns>8.8.8.8,1.1.1.1</dns>
+            <lease_time>01:00:00</lease_time>
+        </serveur>
+        <serveur>
+            <nom>dhcp-etudiants</nom>
+            <interface>ether2</interface>
+            <pool_debut>192.168.10.100</pool_debut>
+            <pool_fin>192.168.10.200</pool_fin>
+            <gateway>192.168.10.1</gateway>
+            <dns>8.8.8.8,1.1.1.1</dns>
+            <lease_time>00:30:00</lease_time>
+        </serveur>
+    </dhcp>
+
+    <!-- Configuration DNS -->
+    <dns>
+        <serveurs>8.8.8.8,1.1.1.1</serveurs>
+        <requetes_distantes>yes</requetes_distantes>
+        <entrees_statiques>
+            <entree>
+                <nom>routeur.labo</nom>
+                <adresse>192.168.88.1</adresse>
+            </entree>
+            <entree>
+                <nom>serveur-web.labo</nom>
+                <adresse>192.168.88.50</adresse>
+            </entree>
+        </entrees_statiques>
+    </dns>
+
+    <!-- Routes statiques -->
+    <routes>
+        <route>
+            <destination>0.0.0.0/0</destination>
+            <gateway>192.168.88.254</gateway>
+            <commentaire>Route par defaut</commentaire>
+        </route>
+    </routes>
+
+</plan_reseau>
